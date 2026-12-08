@@ -1,0 +1,306 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+/* 전체 화면 */
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: #efefef;
+  color: #080808;
+  font-family: "Pretendard", sans-serif;
+  overflow: hidden;
+}
+
+/* 포스터 */
+.poster {
+  position: relative;
+  width: 1432px;
+  height: 734px;
+  flex: none;
+  overflow: hidden;
+  background: #efefef;
+  isolation: isolate;
+}
+
+/* 배경 선 */
+.squiggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.squiggle__path {
+  fill: none;
+  stroke: #929292;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.78;
+}
+/* 로고 */
+.logo {
+  position: absolute;
+  left: 36px;
+  top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  z-index: 5;
+}
+
+.logo__mark {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 2.2px solid #474747;
+  border-radius: 50%;
+  box-sizing: border-box;
+  /* 어제(어둠)와 오늘(빛)이 교차하는 이중 원형 배경 */
+  background: linear-gradient(to right, #474747 60%, #efefef 50%);
+}
+
+/* 우측 상단 작은 반짝임 (잊힌 기억의 단서) */
+.logo__mark::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  top: 6px;
+  width: 3.5px;
+  height: 3.5px;
+  background: #474747;
+  transform: rotate(45deg);
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.logo__text strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  color: #111111;
+}
+
+.logo__text small {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #555555;
+  text-transform: uppercase;
+}
+
+/* 제목 */
+
+.title {
+  position: absolute;
+  left: 89px;
+  top: 151px;
+  z-index: 6;
+  color: #efefef;
+  -webkit-text-stroke: 3px #111111;
+  /* paint-order: stroke fill; */
+  font-size: 105px;
+  line-height: 1.015;
+  font-weight: 850;
+  /* letter-spacing: 0em; */
+  pointer-events: none;
+}
+.title .line {
+  display: block;
+  white-space: nowrap;
+}
+/* FAIR(마지막 줄)만 자간 개별 설정 */
+.title .line:last-child {
+  letter-spacing: -0.01em; /* 기존 -0.045em에서 원하는 값으로 조절 */
+}
+
+.title .char {
+  display: inline-block;
+  will-change: filter, opacity;
+}
+
+/* 영문 설명 */
+.desc {
+  position: absolute;
+  left: 344px;
+  top: 483px;
+  z-index: 5;
+  font-size: 15px;
+  line-height: 1.34;
+  letter-spacing: -0.025em;
+  color: #171717;
+}
+
+/* 날짜 및 장소 */
+.info {
+  position: absolute;
+  left: 35px;
+  top: 655px;
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  z-index: 5;
+}
+
+.info__date {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.info__dash {
+  display: inline-block;
+  width: 55px;
+  height: 2px;
+  margin: 0 15px;
+  background: #111;
+}
+
+.info__bar {
+  width: 2px;
+  height: 49px;
+  background: #111;
+}
+
+.info__place strong {
+  display: block;
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+
+.info__place small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+/* 오른쪽 세로 문구 */
+.vertical {
+  position: absolute;
+  right: 27px;
+  top: 374px;
+  z-index: 5;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+/* 오브젝트 공통 */
+.item {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: filter, opacity, transform;
+}
+
+/* 오브젝트 위치 (약 88% 비율 축소 + 중심 좌표 보정) */
+.item--lamp {
+  left: 688px;
+  top: -54px;
+  width: 136px;
+  cursor: pointer;
+  z-index: 4;
+  transform-origin: 50% 0%;
+  animation: lampSway 2.8s ease-in-out infinite;
+  transition: top 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 마우스를 올리면 흔들림이 멈추고 살짝 아래로 내려옴 (당기는 느낌) */
+.item--lamp:hover {
+  animation-play-state: paused;
+  top: -46px;
+}
+
+/* 클릭하는 순간 살짝 더 당겨짐 */
+.item--lamp:active {
+  top: -40px;
+}
+
+.item--puzzle {
+  left: 454px;
+  top: 198px;
+  width: 140px; /* 기존 159px */
+}
+
+.item--note {
+  left: 1208px;
+  top: 38px;
+  width: 174px; /* 기존 198px */
+}
+
+.item--talk {
+  left: 768px;
+  top: 285px;
+  width: 260px; /* 기존 290px */
+}
+
+.item--stand {
+  left: 644px;
+  top: 486px;
+  width: 115px; /* 기존 120px */
+}
+
+.item--key {
+  left: 848px;
+  top: 542px;
+  width: 138px; /* 기존 157px */
+}
+
+.item--draw {
+  left: 1082px;
+  top: 362px;
+  width: 280px; /* 기존 282px */
+}
+
+/* 별 위치 (약 88% 비율 축소) */
+.item--star1 {
+  left: 1046px;
+  top: 144px;
+  width: 103px; /* 기존 103px */
+}
+
+.item--star2 {
+  left: 410px;
+  top: 88px;
+  width: 65px; /* 기존 65px */
+}
+
+.item--star3 {
+  left: 536px;
+  top: 556px;
+  width: 45px; /* 기존 45px */
+}
+
+/* 별 움직임 */
+.item--star1,
+.item--star2,
+.item--star3 {
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
